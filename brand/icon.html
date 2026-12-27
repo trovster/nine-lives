@@ -1,0 +1,8 @@
+<!doctype html>
+<!-- The icon: the pin from the logo. scripts/artwork.mjs takes its picture. -->
+<meta charset="utf-8" />
+<body></body>
+<script src="draw.js"></script>
+<script>
+  icon(`<rect width="512" height="512" fill="#7d1522"/><rect width="512" height="512" fill="url(#glow)"/>${flame('transform="translate(256 520) scale(6.2 4.9)"')}<g transform="translate(256 530) scale(1.95)">${pin({ look: [0.1, -1] })}</g>`, FIRE + '<radialGradient id="glow" cx="0.5" cy="0.7" r="0.7"><stop offset="0" stop-color="#ff9a2e" stop-opacity="0.75"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>')
+</script>

@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- The alley from the bowler's end: scene.html is the artwork, scene.html?card the social card. A picture until the game can pose for its own. The pins are on the right, to leave room for the logo. -->
+<meta charset="utf-8" />
+<body></body>
+<script src="draw.js"></script>
+<script>
+  // Everything on the floor shrinks towards one point. `at` puts something `x` across the lane (-1 to 1), where the floor is `y` down the picture.
+  const EYE = [1640, 330], FAR = 610, HALF = 330, size = y => (y - EYE[1]) / (FAR - EYE[1]), at = (x, y) => [EYE[0] + x * HALF * size(y), y]
+  const strip = (a, b, color, texture, opacity) => cover(`<path d="M${at(a, FAR)}L${at(b, FAR)}L${at(b, 1210)}L${at(a, 1210)}Z"/>`, color, texture, opacity)
+  // One, two, three, two, one: from the front.
+  const rows = [[770, [0]], [724, [-0.28, 0.28]], [684, [-0.56, 0, 0.56]], [650, [-0.28, 0.28]], [622, [0]]]
+  const pins = rows.flatMap(([y, xs]) => xs.map(x => ({ x: at(x, y)[0], y, s: size(y) * 0.8 }))).reverse()
+  const planks = ['#e2a456', '#eab267', '#dc9c4e', '#e8ae61', '#e0a254', '#edb86d', '#dd9f50', '#e6aa5c']
+  scene(`
+    <rect width="2400" height="${FAR}" fill="#6a1826"/><g opacity="0.3" fill="none" stroke="#f0b13c" stroke-width="5">${Array.from({ length: 5 }, (_, j) => Array.from({ length: 21 }, (_, i) => `<path transform="translate(${i * 124 + (j % 2) * 62} ${j * 78 + 10})" d="M0-34C20-18 20 18 0 34-20 18-20-18 0-34ZM0-12v24"/>`).join('')).join('')}</g>
+    ${cover(`<rect y="352" width="2400" height="${FAR - 352}"/>`, '#17503b', 'woodV')}<g stroke="#0a2c20" stroke-width="5">${Array.from({ length: 30 }, (_, i) => `<path d="M${i * 82 + 30} 366V${FAR}"/>`).join('')}</g><rect y="338" width="2400" height="26" fill="#0e3829"/><rect y="338" width="2400" height="6" fill="#2f7a5c"/>
+    <rect y="${FAR}" width="2400" height="600" fill="#2a1013"/>${cover(`<rect y="${FAR}" width="2400" height="600"/>`, '#4a1a20', 'felt')}
+    <!-- The pit behind the pins, and the box that the strings go up into. -->
+    <path d="M${at(-1.08, FAR)[0]} ${FAR + 4}V150H${at(1.08, FAR)[0]}V${FAR + 4}Z" fill="#120708"/><rect x="${at(-1.02, FAR)[0]}" y="190" width="${HALF * 2.04}" height="420" fill="url(#pit)"/>
+    ${strip(-1.36, -1.12, '#3a1a0c', 'wood')}${strip(1.12, 1.36, '#3a1a0c', 'wood')}
+    ${planks.map((c, i) => strip(-1 + i / 4, -1 + (i + 1) / 4 + 0.004, c, 'woodV', 0.6)).join('')}<g stroke="#8a5220" stroke-width="3" opacity="0.6">${planks.slice(1).map((_, i) => `<path d="M${at(-1 + (i + 1) / 4, FAR)}L${at(-1 + (i + 1) / 4, 1210)}"/>`).join('')}</g>
+    <path d="M${at(-1, FAR)}L${at(1, FAR)}L${at(1, 1210)}L${at(-1, 1210)}Z" fill="url(#gloss)"/>
+    ${strip(-1.13, -1, '#8a4a22', 'woodV')}${strip(1, 1.13, '#8a4a22', 'woodV')}
+    <path d="M${at(0, 835)}L${at(0.72, 694)}L${at(0, 612)}L${at(-0.72, 694)}Z" fill="none" stroke="#7a1d1a" stroke-width="7" opacity="0.7"/>
+    <g fill="#000" opacity="0.4" filter="url(#blur)">${pins.map(p => `<ellipse cx="${p.x + 24 * p.s}" cy="${p.y}" rx="${52 * p.s}" ry="${15 * p.s}"/>`).join('')}</g>
+    ${pins.map((p, i) => `<path d="M${p.x} ${p.y - 236 * p.s}Q${p.x + (i % 2 ? 9 : -9)} ${(p.y - 236 * p.s + 180) / 2} ${EYE[0] + (p.x - EYE[0]) * 0.8} 176" fill="none" stroke="#f3e6c8" stroke-width="${3.4 * p.s}"/><g transform="translate(${p.x} ${p.y}) scale(${p.s})">${pin({ look: [-0.7, 0.8] })}</g>`).join('')}
+    ${cover(`<rect x="${at(-1.16, FAR)[0]}" y="70" width="${HALF * 2.32}" height="122" rx="14"/>`, '#6f3516', 'wood')}<rect x="${at(-1.16, FAR)[0]}" y="70" width="${HALF * 2.32}" height="122" rx="14" fill="none" stroke="#2e1206" stroke-width="7"/><rect x="${at(-1.16, FAR)[0] + 14}" y="84" width="${HALF * 2.32 - 28}" height="94" rx="8" fill="none" stroke="url(#gold)" stroke-width="4"/>
+    <text x="${EYE[0]}" y="150" font-size="56" text-anchor="middle" fill="url(#gold)">The Dog &amp; Duffer</text>
+    <!-- The ball, on its way and already alight. -->
+    <g transform="translate(1290 985)"><ellipse cx="6" cy="102" rx="120" ry="26" fill="#000" opacity="0.5" filter="url(#blur)"/><circle r="230" fill="#ff8a1e" opacity="0.32" filter="url(#glow)"/>
+      ${flame('transform="translate(-22 66) rotate(-122) scale(2.5 3.4)"')}${flame('transform="translate(-30 40) rotate(-98) scale(1.9 2.9)"')}${flame('transform="translate(10 74) rotate(-142) scale(1.7 2.3)"')}
+      <circle r="106" fill="#5a2c14"/><g clip-path="url(#round)">${cover('<circle r="106"/>', '#7a3f1c', 'wood')}</g><circle r="106" fill="url(#shine)" opacity="0.8"/>${eyes(16, -22, 38, { look: [0.8, -0.7], brow: 0.32 })}<path d="M-14 46q34 22 66-6" fill="none" stroke="#1d0c05" stroke-width="9" stroke-linecap="round"/></g>`,
+    { defs: FIRE + `<clipPath id="round"><circle r="106"/></clipPath><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="50"/></filter><radialGradient id="pit" cx="0.5" cy="0.9" r="0.9"><stop offset="0" stop-color="#5a2418"/><stop offset="1" stop-color="#120708"/></radialGradient>
+      <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1505" stop-opacity="0.35"/><stop offset="0.3" stop-color="#fff" stop-opacity="0.12"/><stop offset="1" stop-color="#3a1505" stop-opacity="0.25"/></linearGradient>`, x: 0.29, y: 0.5, wide: 560 })
+</script>
