@@ -332,7 +332,6 @@ export class Game {
     if (this.counting && (this.counting -= dt) <= 0) { this.counting = 0; ui.count.removeAttribute('data-show') }
     const touch = this.app.classList.contains('touch'), help = !this.mine || this.helped || this.since < 1 ? '' : hand.held && pulled > 0.25 ? 'Now flick it forwards' : touch ? 'Drag to line up. Pull back, then flick' : 'Drag to line up, pull back, then flick. Or hold Space'
     ui.help.toggleAttribute('data-show', !!help && !this.saying); if (help && ui.help.textContent !== help) ui.help.textContent = help
-    this.sound?.room(state === 'paused' ? 0 : state === 'playing' ? score.last && this.phase !== 'over' ? 0.12 : 0.7 : 0.5)
     if (this.phase === 'over' && this.since > 1.7) { if (state === 'playing') this.finish(); else if (state === 'title') this.demo() }
     stage.render()
   }
