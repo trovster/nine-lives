@@ -24,24 +24,22 @@ const eyes = (x, y, r, { look = [0, 0], lid = 0, skin = '#000', brow = 0, gap = 
     ${brow ? `<path d="M${cx - r * 0.9} ${y - r * (1.05 - side * brow)}L${cx + r * 0.9} ${y - r * (1.05 + side * brow)}" stroke="#17130f" stroke-width="${r * 0.32}" stroke-linecap="round"/>` : ''}`
 }).join('')
 
-/** The tagline, on a little pub sign that hangs from the letters. */
+/** The tagline, painted on a board like the pub's sign. */
 const sign = (text, x, y, width) => `
-  <g stroke="#17181d" stroke-width="9" stroke-linecap="round"><path d="M${x - width * 0.36} ${y - 34}v44M${x + width * 0.36} ${y - 34}v44"/></g>
   <rect x="${x - width / 2 - 7}" y="${y - 7}" width="${width + 14}" height="106" rx="23" fill="#fff3dc"/>
   <rect x="${x - width / 2}" y="${y}" width="${width}" height="92" rx="17" fill="url(#board)"/>
   <rect x="${x - width / 2 + 9}" y="${y + 9}" width="${width - 18}" height="74" rx="10" fill="none" stroke="url(#gold)" stroke-width="4"/>
-  <circle cx="${x - width * 0.36}" cy="${y + 11}" r="8" fill="url(#gold)"/><circle cx="${x + width * 0.36}" cy="${y + 11}" r="8" fill="url(#gold)"/>
   <text x="${x}" y="${y + 63}" text-anchor="middle" font-size="51" fill="#fff3dc">${text}</text>`
 
 /**
  * The logo, 1200 × 720, laid out here because the gaps for the pieces depend on the letters. Each line is letters and pieces: { width, edge, draw },
  * where `edge` is the piece's outline, so that the cream goes round it too, and `draw` is what goes on top. Both are about the middle of the gap, on the line.
  */
-async function logo({ lines, fill, stitch, tag, tagWidth, tagY = 596, turn = -4, defs = '', behind = '' }) {
+async function logo({ lines, fill, stitch, tag, tagWidth, tagY = 590, turn = -4, defs = '', behind = '', front = '' }) {
   await document.fonts.load('900 300px Fraunces', 'Abc'); await document.fonts.ready
   document.body.innerHTML = `<svg viewBox="0 0 1200 720" width="1200" height="720" xmlns="${SVG}"><defs>${DEFS}${defs}<g id="words"></g></defs><g transform="rotate(${turn} 600 330)">${behind}
     <use href="#words" stroke="#fff3dc" stroke-width="58" stroke-linejoin="round" fill="#fff3dc"/><use href="#words" fill="none" stroke="${stitch}" stroke-width="42" stroke-linejoin="round"/>
-    <use href="#words" stroke="#fff3dc" stroke-width="35" stroke-linejoin="round" fill="#fff3dc"/><g id="top"></g><g id="pieces"></g>${sign(tag, 610, tagY, tagWidth)}</g></svg>`
+    <use href="#words" stroke="#fff3dc" stroke-width="35" stroke-linejoin="round" fill="#fff3dc"/><g id="top"></g><g id="pieces"></g>${front}${sign(tag, 610, tagY, tagWidth)}</g></svg>`
   const words = document.getElementById('words'), top = document.getElementById('top'), pieces = document.getElementById('pieces')
   for (const { y, size, parts, x: shift = 0, color = fill } of lines) {
     const spans = parts.map(part => {
@@ -77,7 +75,7 @@ async function scene(inside, { defs = '', x = 0.5, y = 0.51, wide = 610 } = {}) 
 /** Texture over a colour: the pattern is pale, so multiplying keeps the colour. */
 const cover = (shape, color, texture, opacity = 1) => shape.replace('/>', ` fill="${color}"/>`) + shape.replace('/>', ` fill="url(#${texture})" style="mix-blend-mode:multiply" opacity="${opacity}"/>`)
 
-// Lucky Strike: a pin with a face, and the flames.
+// Nine Lives: a pin with a face, and the flames.
 const PIN = 'M-25-234Q0-244 25-234C32-204 60-172 60-122 60-74 40-40 33-6Q0 5-33-6C-40-40-60-74-60-122-60-172-32-204-25-234Z' // fat in the middle, like the ones in a pub
 const FIRE = `<linearGradient id="fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e02a12"/><stop offset="0.5" stop-color="#ff7a14"/><stop offset="1" stop-color="#ffc02e"/></linearGradient><linearGradient id="hot" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe66a"/><stop offset="1" stop-color="#ffb01f"/></linearGradient>
   <linearGradient id="pine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c98f4b"/><stop offset="0.35" stop-color="#ffe3b0"/><stop offset="0.65" stop-color="#eebf7d"/><stop offset="1" stop-color="#a5692e"/></linearGradient><clipPath id="pin"><path d="${PIN}"/></clipPath>`

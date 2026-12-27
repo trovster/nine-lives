@@ -1,9 +1,11 @@
 <!doctype html>
-<!-- The logo, 1200 × 720. The i in Strike is a pin, on fire. scripts/artwork.mjs takes its picture. -->
+<!-- The logo, 1200 × 720. Both of the i’s are pins, and one has used up a life. scripts/artwork.mjs takes its picture. -->
 <meta charset="utf-8" />
 <body></body>
 <script src="draw.js"></script>
 <script>
-  const i = { width: 118, edge: '<path d="M-30 0L-54-90V-140L-24-215-30-250Q-34-290 4-318 42-280 28-240L24-215 54-140V-90L30 0Z"/>', draw: flame('transform="translate(0 -212) scale(0.95)"') + `<g transform="scale(0.94)">${pin({ look: [0.1, -1] })}</g>` }
-  logo({ fill: 'url(#fire)', stitch: '#c4221f', defs: FIRE, tag: 'Set the pins on fire.', tagWidth: 640, lines: [{ y: 262, size: 280, parts: ['Lucky'], x: -40 }, { y: 546, size: 276, parts: ['Str', i, 'ke'] }] })
+  const edge = '<path d="M-26 0L-44-74V-118L-20-180-26-208Q-26-240 4-262 36-236 24-204L20-180 44-118V-74L26 0Z"/>'
+  const alight = { width: 104, edge, draw: flame('transform="translate(0 -180) scale(0.78)"') + `<g transform="scale(0.8)">${pin({ look: [0.1, -1] })}</g>` }
+  const angel = { width: 104, edge: '<path d="M-26 0L-44-74V-118L-20-180-44-216Q0-252 44-216L20-180 44-118V-74L26 0Z"/>', draw: `<g transform="scale(0.8)">${pin({ look: [0, -0.9], lid: 0.3, calm: true })}<ellipse cy="-262" rx="44" ry="13" fill="none" stroke="#a8701c" stroke-width="16"/><ellipse cy="-262" rx="44" ry="13" fill="none" stroke="#ffd65c" stroke-width="9"/></g>` }
+  logo({ fill: 'url(#fire)', stitch: '#c4221f', defs: FIRE, tag: 'You’ll need them.', tagWidth: 580, lines: [{ y: 296, size: 278, parts: ['N', alight, 'ne'] }, { y: 552, size: 278, parts: ['L', angel, 'ves'] }] })
 </script>

@@ -1,7 +1,7 @@
 {
-  "name": "Lucky Strike",
-  "short_name": "Lucky Strike",
-  "description": "Set the pins on fire.",
+  "name": "Nine Lives",
+  "short_name": "Nine Lives",
+  "description": "You’ll need them.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

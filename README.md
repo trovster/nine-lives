@@ -1,14 +1,14 @@
-![Lucky Strike: a wooden skittle alley, with a ball rolling towards nine worried pins in a diamond, each on its own string](public/assets/img/og-image.jpg)
+![Nine Lives: a wooden skittle alley, with a ball rolling towards nine worried pins in a diamond, each on its own string](public/assets/img/og-image.jpg)
 
-# Lucky Strike
+# Nine Lives
 
-> **Set the pins on fire.**
+> **You’ll need them.**
 
-[![Play Lucky Strike](play-the-game.svg)](https://lucky-strike.games.trovster.com)
+[![Play Nine Lives](play-the-game.svg)](https://nine-lives.games.trovster.com)
 <br>
-[Find out more](https://games.trovster.com/lucky-strike/)
+[Find out more](https://games.trovster.com/nine-lives/)
 
-A classic game of pub skittles. Aim, roll, and knock down nine pins on strings. One of the games at the Dog & Duffer, a local English pub: everyone’s welcome, nobody’s good.
+A classic game of pub skittles. Aim, roll, and knock down nine pins on strings. One of the games at the Dog & Duffer, a local English pub: nobody’s any good.
 
 **It isn’t built yet.** The project is set up, with its artwork, and opens on its logo.
 
