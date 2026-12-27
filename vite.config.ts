@@ -46,7 +46,11 @@ export default defineConfig(({ mode }) => {
     // Works at a domain root or a GitHub Pages repository subpath.
     base: './',
     server: { host: '0.0.0.0' },
-    build: { chunkSizeWarningLimit: 800 }, // three.js
+    build: {
+      chunkSizeWarningLimit: 4500, // Rapier, with its WebAssembly inlined
+      // The engines rarely change, so returning players only fetch the game itself again.
+      rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'three', test: /[\\/]three[\\/]/ }, { name: 'rapier', test: /[\\/]@dimforge[\\/]/ }] } } },
+    },
     plugins: [offline, { name: 'site-metadata', transformIndexHtml: (html: string) => html.replaceAll('__SITE_URL__', site) }],
   }
 })

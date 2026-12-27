@@ -19,12 +19,12 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Nine Lives: You’ll need them. A wooden skittle alley, with a ball rolling towards nine worried pins in a diamond, each on its own string." />
+    <meta property="og:image:alt" content="Nine Lives: You’ll need them. A wooden skittle alley, with a burning ball crashing into nine worried pins, each on its own string." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Nine Lives" />
     <meta name="twitter:description" content="You’ll need them." />
     <meta name="twitter:image" content="__SITE_URL__assets/img/og-image.jpg" />
-    <meta name="twitter:image:alt" content="Nine Lives: You’ll need them. A wooden skittle alley, with a ball rolling towards nine worried pins in a diamond, each on its own string." />
+    <meta name="twitter:image:alt" content="Nine Lives: You’ll need them. A wooden skittle alley, with a burning ball crashing into nine worried pins, each on its own string." />
     <link rel="canonical" href="__SITE_URL__" />
     <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%assets/ui/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%assets/ui/apple-touch-icon.png" />
@@ -107,10 +107,67 @@
   </head>
   <body>
     <div id="app" data-state="title">
+      <canvas id="scene" role="img" aria-label="A skittle alley from behind the ball, with nine worried pins on strings"></canvas>
+
+      <svg class="sprite" aria-hidden="true">
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.500 6v12M15.500 6v12" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/></symbol>
+        <symbol id="i-on" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500l4.500 3.800V5.700L7.500 9.500z" fill="currentColor" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+        <symbol id="i-off" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500l4.500 3.800V5.700L7.500 9.500z" fill="currentColor" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/><path d="M15.500 9.500l5 5M20.500 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      </svg>
+
       <main id="title">
         <h1><img class="logo" src="%BASE_URL%assets/ui/logo.webp" width="1200" height="720" alt="Nine Lives: You’ll need them." /></h1>
-        <p>Not open yet. Somebody’s still untangling the strings.</p>
+        <div class="choose mat">
+          <fieldset class="levels small-print" id="who"><legend>Who’s playing</legend></fieldset>
+          <p id="who-line" class="line" role="status"></p>
+          <fieldset class="levels" id="crowd"><legend>How many of you</legend></fieldset>
+          <button id="go" class="big" type="button">Roll up</button>
+          <button id="multiplayer" class="small" type="button">Multiplayer</button>
+        </div>
       </main>
+
+      <div id="hud">
+        <div id="rail" aria-hidden="true"></div>
+        <button id="pause" class="round" type="button" aria-label="Pause"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+        <p id="remark" class="mat" aria-hidden="true"></p>
+        <p id="count" aria-hidden="true"></p>
+        <p id="help"></p>
+      </div>
+      <p id="status" class="unseen" role="status"></p>
+
+      <section id="results" class="screen" aria-labelledby="end">
+        <div class="card mat">
+          <h2 id="end"></h2>
+          <p id="verdict"></p>
+          <table id="card"></table>
+          <div class="row"><button id="again" class="big" type="button"><span></span></button><button id="home" class="small" type="button"><span>Change things</span></button></div>
+        </div>
+      </section>
+
+      <section id="paused" class="screen" aria-labelledby="paused-title">
+        <div class="card mat">
+          <h2 id="paused-title">Hold the ball.</h2>
+          <dl class="for-touch"><div><dt>Line up</dt><dd>Drag left and right.</dd></div><div><dt>Roll</dt><dd>Pull the ball back, then flick it forwards.</dd></div></dl>
+          <dl class="for-keys">
+            <div><dt>Mouse</dt><dd>Drag left and right to line up. Pull back, then flick forwards.</dd></div>
+            <div><dt>Keys</dt><dd><kbd>←</kbd><kbd>→</kbd> line up. <kbd>A</kbd><kbd>D</kbd> turn. Hold <kbd>Space</kbd>, and let go.</dd></div>
+          </dl>
+          <p>Three balls a turn, and six turns. Knock all nine down and they go straight back up. Hit the side first and it doesn’t count.</p>
+          <button id="resume" class="big" type="button">Carry on</button>
+          <div class="row"><button id="leave" class="small" type="button">Leave the match</button></div>
+        </div>
+      </section>
+
+      <section id="meeting" class="screen" aria-labelledby="meeting-title">
+        <div class="card mat">
+          <h2 id="meeting-title"></h2>
+          <canvas id="code" role="img" aria-label="QR code that opens this match on another device"></canvas>
+          <p id="meeting-line" role="status"></p>
+          <button id="meeting-leave" class="small" type="button"><span></span></button>
+        </div>
+      </section>
+
+      <nav class="top" aria-label="Game"><button id="mute" class="round" type="button" aria-pressed="false" aria-label="Mute"><svg class="on" aria-hidden="true"><use href="#i-on"/></svg><svg class="off" aria-hidden="true"><use href="#i-off"/></svg></button></nav>
       <div id="splash" role="status"><img src="%BASE_URL%assets/ui/logo.webp" width="1200" height="720" alt="Nine Lives: You’ll need them." /><progress max="1" value="0" aria-label="Loading"></progress></div>
     </div>
     <script type="module" src="/src/main.ts"></script>
