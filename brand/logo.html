@@ -7,5 +7,5 @@
   const edge = '<path d="M-26 0L-44-74V-118L-20-180-26-208Q-26-240 4-262 36-236 24-204L20-180 44-118V-74L26 0Z"/>'
   const alight = { width: 104, edge, draw: flame('transform="translate(0 -180) scale(0.78)"') + `<g transform="scale(0.8)">${pin({ look: [0.1, -1] })}</g>` }
   const angel = { width: 104, edge: '<path d="M-26 0L-44-74V-118L-20-180-44-216Q0-252 44-216L20-180 44-118V-74L26 0Z"/>', draw: `<g transform="scale(0.8)">${pin({ look: [0, -0.9], lid: 0.3, calm: true })}<ellipse cy="-262" rx="44" ry="13" fill="none" stroke="#a8701c" stroke-width="16"/><ellipse cy="-262" rx="44" ry="13" fill="none" stroke="#ffd65c" stroke-width="9"/></g>` }
-  logo({ fill: 'url(#fire)', stitch: '#c4221f', defs: FIRE, tag: 'You’ll need them.', tagWidth: 580, lines: [{ y: 296, size: 278, parts: ['N', alight, 'ne'] }, { y: 552, size: 278, parts: ['L', angel, 'ves'] }] })
+  logo({ fill: 'url(#fire)', stitch: '#c4221f', defs: FIRE, tag: 'You’ll need them.', tagWidth: 580, tagPaint: ['#7d1f31', '#4f0f1b'], lines: [{ y: 296, size: 278, parts: ['N', alight, 'ne'] }, { y: 552, size: 278, parts: ['L', angel, 'ves'] }] })
 </script>
