@@ -6,7 +6,7 @@
 
 [![Play Nine Lives](play-the-game.svg)](https://nine-lives.games.trovster.com)
 <br>
-[Find out more](https://games.trovster.com/nine-lives/)
+[Find out more](https://games.trovster.com/dog-and-duffer/nine-lives/)
 
 A classic game of pub skittles. Aim, roll, and knock down nine pins on strings. One of the games at the Dog & Duffer, a local English pub: nobody’s any good.
 
